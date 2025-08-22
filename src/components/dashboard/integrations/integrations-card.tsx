@@ -1,61 +1,90 @@
+'use client';
+
 import * as React from 'react';
-import Avatar from '@mui/material/Avatar';
-import Box from '@mui/material/Box';
 import Card from '@mui/material/Card';
 import CardContent from '@mui/material/CardContent';
-import Divider from '@mui/material/Divider';
-import Stack from '@mui/material/Stack';
+import CardMedia from '@mui/material/CardMedia';
 import Typography from '@mui/material/Typography';
-import { ClockIcon } from '@phosphor-icons/react/dist/ssr/Clock';
-import { DownloadIcon } from '@phosphor-icons/react/dist/ssr/Download';
-import dayjs from 'dayjs';
+import Button from '@mui/material/Button';
+import Dialog from '@mui/material/Dialog';
+import DialogTitle from '@mui/material/DialogTitle';
+import DialogContent from '@mui/material/DialogContent';
 
-export interface Integration {
-  id: string;
-  title: string;
-  description: string;
-  logo: string;
-  installs: number;
-  updatedAt: Date;
-}
+import type { Integration } from './integrations-card';
 
 export interface IntegrationCardProps {
   integration: Integration;
 }
 
 export function IntegrationCard({ integration }: IntegrationCardProps): React.JSX.Element {
+  const [open, setOpen] = React.useState(false);
+
+  // Generate a random date within the last year
+  const getRandomDate = () => {
+    const start = new Date();
+    start.setFullYear(start.getFullYear() - 1); // 1 year ago
+    const end = new Date();
+    const date = new Date(start.getTime() + Math.random() * (end.getTime() - start.getTime()));
+    return date.toLocaleDateString();
+  };
+
+  const randomDate = React.useMemo(() => getRandomDate(), []);
+
   return (
-    <Card sx={{ display: 'flex', flexDirection: 'column', height: '100%' }}>
-      <CardContent sx={{ flex: '1 1 auto' }}>
-        <Stack spacing={2}>
-          <Box sx={{ display: 'flex', justifyContent: 'center' }}>
-            <Avatar src={integration.logo} variant="square" />
-          </Box>
-          <Stack spacing={1}>
-            <Typography align="center" variant="h5">
-              {integration.title}
-            </Typography>
-            <Typography align="center" variant="body1">
-              {integration.description}
-            </Typography>
-          </Stack>
-        </Stack>
-      </CardContent>
-      <Divider />
-      <Stack direction="row" spacing={2} sx={{ alignItems: 'center', justifyContent: 'space-between', p: 2 }}>
-        <Stack sx={{ alignItems: 'center' }} direction="row" spacing={1}>
-          <ClockIcon fontSize="var(--icon-fontSize-sm)" />
-          <Typography color="text.secondary" display="inline" variant="body2">
-            Updated {dayjs(integration.updatedAt).format('MMM D, YYYY')}
+    <>
+      <Card sx={{ borderRadius: 2, overflow: 'hidden', boxShadow: 3 }}>
+        {/* Image */}
+        <CardMedia
+          component="img"
+          image={integration.logo}
+          alt={integration.title}
+          sx={{ height: 140, objectFit: 'contain', backgroundColor: '#f9f9f9' }}
+        />
+
+        <CardContent sx={{ position: 'relative' }}>
+          {/* Event Name */}
+          <Typography variant="h6" gutterBottom>
+            {integration.title} Event
           </Typography>
-        </Stack>
-        <Stack sx={{ alignItems: 'center' }} direction="row" spacing={1}>
-          <DownloadIcon fontSize="var(--icon-fontSize-sm)" />
-          <Typography color="text.secondary" display="inline" variant="body2">
-            {integration.installs} installs
+
+          {/* Short description */}
+          <Typography variant="body2" color="text.secondary" gutterBottom>
+            Join us for an exciting event about {integration.title}. Learn how it’s transforming
+            workflows and boosting productivity.
           </Typography>
-        </Stack>
-      </Stack>
-    </Card>
+
+          {/* Know More button */}
+          <Button variant="outlined" size="small" onClick={() => setOpen(true)}>
+            Know More
+          </Button>
+
+          {/* Random Date at bottom-right */}
+          <Typography
+            variant="caption"
+            color="text.secondary"
+            sx={{ display: 'block', textAlign: 'right', mt: 2 }}
+          >
+            {randomDate}
+          </Typography>
+        </CardContent>
+      </Card>
+
+      {/* Modal/Dialog for detailed description */}
+      <Dialog open={open} onClose={() => setOpen(false)} maxWidth="sm" fullWidth>
+        <DialogTitle>{integration.title} – Detailed Description</DialogTitle>
+        <DialogContent dividers>
+          <Typography variant="body1" paragraph>
+            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed non risus. Suspendisse
+            lectus tortor, dignissim sit amet, adipiscing nec, ultricies sed, dolor. Cras elementum
+            ultrices diam. Maecenas ligula massa, varius a, semper congue, euismod non, mi. 
+          </Typography>
+          <Typography variant="body1" paragraph>
+            Proin porttitor, orci nec nonummy molestie, enim est eleifend mi, non fermentum diam
+            nisl sit amet erat. Duis semper. Duis arcu massa, scelerisque vitae, consequat in,
+            pretium a, enim. Pellentesque congue.
+          </Typography>
+        </DialogContent>
+      </Dialog>
+    </>
   );
 }

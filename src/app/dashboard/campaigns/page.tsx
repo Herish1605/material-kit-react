@@ -3,15 +3,15 @@
 import * as React from 'react';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
-import { CampaignsList } from '@/app/dashboard/campaigns/campaigns-list';
+import { RequestsList } from '@/app/dashboard/campaigns/campaigns-list';
 
-export default function CampaignsPage(): React.JSX.Element {
+export default function RequestsPage(): React.JSX.Element {
   return (
     <Stack spacing={3}>
       <div>
-        <Typography variant="h4">Campaigns</Typography>
+        <Typography variant="h4">Clients Requests</Typography>
       </div>
-      <CampaignsList />
+      <RequestsList />
     </Stack>
   );
 }

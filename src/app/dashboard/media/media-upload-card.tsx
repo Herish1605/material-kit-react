@@ -1,75 +1,121 @@
 'use client';
 
 import * as React from 'react';
-import { Upload as UploadIcon } from '@phosphor-icons/react/dist/ssr/Upload';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import Card from '@mui/material/Card';
-import CardActions from '@mui/material/CardActions';
 import CardContent from '@mui/material/CardContent';
 import CardHeader from '@mui/material/CardHeader';
+import CardActions from '@mui/material/CardActions';
 import Divider from '@mui/material/Divider';
-import Stack from '@mui/material/Stack';
-import Typography from '@mui/material/Typography';
+import Grid from '@mui/material/Grid';
 import { styled } from '@mui/material/styles';
 
-const VisuallyHiddenInput = styled('input')({
-  clip: 'rect(0 0 0 0)',
-  clipPath: 'inset(50%)',
-  height: 1,
+const ImageBox = styled(Box)<{ selected?: boolean }>(({ theme, selected }) => ({
+  border: selected ? `2px solid ${theme.palette.primary.main}` : '1px solid #ddd',
+  borderRadius: theme.shape.borderRadius,
   overflow: 'hidden',
-  position: 'absolute',
-  bottom: 0,
-  left: 0,
-  whiteSpace: 'nowrap',
-  width: 1,
-});
+  cursor: 'pointer',
+  position: 'relative',
+  width: '100%',
+  height: 150,
+  background: 'var(--mui-palette-background-level1)',
+  display: 'flex',
+  alignItems: 'center',
+  justifyContent: 'center',
+  '& img': {
+    width: '100%',
+    height: '100%',
+    objectFit: 'cover',
+    display: 'block',
+  },
+  '&:hover': {
+    opacity: 0.9,
+  },
+}));
+
+// Generate a single random image URL
+function generateRandomImage(width = 400, height = 300) {
+  const seed = Math.random().toString(36).slice(2, 10);
+  return `https://picsum.photos/seed/${seed}/${width}/${height}`;
+}
+
+// Initial set of images
+function generateRandomImages(count = 9) {
+  return Array.from({ length: count }, () => generateRandomImage());
+}
 
 export function MediaUploadCard(): React.JSX.Element {
+  const [images, setImages] = React.useState<string[]>(() => generateRandomImages());
+  const [selectedImages, setSelectedImages] = React.useState<string[]>([]);
+  const [selectMode, setSelectMode] = React.useState(false);
+
+  const toggleSelect = (src: string) => {
+    if (!selectMode) return; // prevent selection unless mode is enabled
+    setSelectedImages((prev) =>
+      prev.includes(src) ? prev.filter((s) => s !== src) : [...prev, src]
+    );
+  };
+
+  // Add one new random image
+  const addImage = () => {
+    setImages((prev) => [...prev, generateRandomImage()]);
+  };
+
   return (
-    <form
-      onSubmit={(event) => {
-        event.preventDefault();
-      }}
-    >
-      <Card>
-        <CardHeader subheader="Upload and manage media assets" title="Media Upload" />
-        <Divider />
-        <CardContent>
-          <Stack spacing={3}>
-            <Box
-              sx={{
-                border: '2px dashed',
-                borderColor: 'var(--mui-palette-divider)',
-                borderRadius: 1,
-                display: 'flex',
-                flexDirection: 'column',
-                alignItems: 'center',
-                justifyContent: 'center',
-                p: 3,
-                textAlign: 'center',
-                bgcolor: 'var(--mui-palette-background-level1)',
-              }}
-            >
-              <UploadIcon size={32} />
-              <Typography variant="h6" sx={{ mt: 1 }}>
-                Select a file
-              </Typography>
-              <Typography color="text.secondary" variant="body2">
-                Drag and drop a file here or click the button below
-              </Typography>
-              <Button component="label" variant="contained" sx={{ mt: 2 }}>
-                Browse File
-                <VisuallyHiddenInput type="file" />
-              </Button>
-            </Box>
-          </Stack>
-        </CardContent>
-        <Divider />
-        <CardActions sx={{ justifyContent: 'flex-end' }}>
-          <Button variant="contained">Upload</Button>
-        </CardActions>
-      </Card>
-    </form>
+    <Card>
+      <CardHeader
+        title="Media Gallery"
+        subheader="3-column grid (add new images)"
+        action={
+          <Button onClick={addImage} variant="outlined" size="small">
+            Add Image
+          </Button>
+        }
+      />
+      <Divider />
+      <CardContent>
+        <Grid container spacing={2}>
+          {images.map((src, idx) => {
+            const isSelected = selectedImages.includes(src);
+            return (
+              <Grid item xs={4} key={src}>
+                {/* xs={4} = 3 columns */}
+                <ImageBox selected={isSelected} onClick={() => toggleSelect(src)}>
+                  <img src={src} alt={`Random image ${idx + 1}`} loading="lazy" />
+                  {selectMode && isSelected && (
+                    <Box
+                      sx={{
+                        position: 'absolute',
+                        top: 8,
+                        right: 8,
+                        bgcolor: 'primary.main',
+                        color: 'white',
+                        px: 1,
+                        py: 0.5,
+                        borderRadius: '4px',
+                        fontSize: '0.7rem',
+                      }}
+                    >
+                      ✓
+                    </Box>
+                  )}
+                </ImageBox>
+              </Grid>
+            );
+          })}
+        </Grid>
+      </CardContent>
+      <Divider />
+      <CardActions sx={{ justifyContent: 'flex-end' }}>
+        <Button
+          onClick={() => setSelectMode((prev) => !prev)}
+          variant={selectMode ? 'contained' : 'outlined'}
+          color={selectMode ? 'primary' : 'inherit'}
+        >
+          {selectMode ? 'Selection Enabled' : 'Select Images'}
+        </Button>
+      </CardActions>
+    </Card>
   );
 }

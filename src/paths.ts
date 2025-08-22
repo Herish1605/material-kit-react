@@ -3,9 +3,9 @@ export const paths = {
   auth: { signIn: '/auth/sign-in', signUp: '/auth/sign-up', resetPassword: '/auth/reset-password' },
   dashboard: {
     overview: '/dashboard',
-    account: '/dashboard/account',
+    account: '/dashboard/integrations',
     customers: '/dashboard/customers',
-    integrations: '/dashboard/integrations',
+    integrations: '/dashboard/account',
     campaigns: '/dashboard/campaigns',
    
     media: '/dashboard/media',

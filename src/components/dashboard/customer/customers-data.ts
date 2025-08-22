@@ -1,0 +1,30 @@
+// customers-data.ts
+import { Customer } from "./customers-table";
+
+export const customers: Customer[] = [
+  { id: "CUST-1001", name: "Aarav Patel", email: "aarav.patel@example.com", createdAt: new Date("2023-01-12") },
+  { id: "CUST-1002", name: "Ishita Sharma", email: "ishita.sharma@example.com", createdAt: new Date("2023-02-05") },
+  { id: "CUST-1003", name: "Rahul Mehta", email: "rahul.mehta@example.com", createdAt: new Date("2023-03-18") },
+  { id: "CUST-1004", name: "Sneha Verma", email: "sneha.verma@example.com", createdAt: new Date("2023-04-10") },
+  { id: "CUST-1005", name: "Arjun Reddy", email: "arjun.reddy@example.com", createdAt: new Date("2023-05-25") },
+  { id: "CUST-1006", name: "Priya Nair", email: "priya.nair@example.com", createdAt: new Date("2023-06-30") },
+  { id: "CUST-1007", name: "Karan Gupta", email: "karan.gupta@example.com", createdAt: new Date("2023-07-14") },
+  { id: "CUST-1008", name: "Neha Singh", email: "neha.singh@example.com", createdAt: new Date("2023-08-03") },
+  { id: "CUST-1009", name: "Rohit Khanna", email: "rohit.khanna@example.com", createdAt: new Date("2023-09-19") },
+  { id: "CUST-1010", name: "Ananya Mukherjee", email: "ananya.mukherjee@example.com", createdAt: new Date("2023-10-05") },
+  { id: "CUST-1011", name: "Siddharth Malhotra", email: "siddharth.malhotra@example.com", createdAt: new Date("2023-10-21") },
+  { id: "CUST-1012", name: "Pooja Joshi", email: "pooja.joshi@example.com", createdAt: new Date("2023-11-11") },
+  { id: "CUST-1013", name: "Manish Kumar", email: "manish.kumar@example.com", createdAt: new Date("2023-11-25") },
+  { id: "CUST-1014", name: "Divya Bhatia", email: "divya.bhatia@example.com", createdAt: new Date("2023-12-09") },
+  { id: "CUST-1015", name: "Amit Chawla", email: "amit.chawla@example.com", createdAt: new Date("2023-12-21") },
+  { id: "CUST-1016", name: "Riya Kapoor", email: "riya.kapoor@example.com", createdAt: new Date("2024-01-04") },
+  { id: "CUST-1017", name: "Varun Desai", email: "varun.desai@example.com", createdAt: new Date("2024-01-18") },
+  { id: "CUST-1018", name: "Meera Iyer", email: "meera.iyer@example.com", createdAt: new Date("2024-02-02") },
+  { id: "CUST-1019", name: "Aditya Rao", email: "aditya.rao@example.com", createdAt: new Date("2024-02-15") },
+  { id: "CUST-1020", name: "Nisha Pillai", email: "nisha.pillai@example.com", createdAt: new Date("2024-02-29") },
+  { id: "CUST-1021", name: "Harsh Vardhan", email: "harsh.vardhan@example.com", createdAt: new Date("2024-03-10") },
+  { id: "CUST-1022", name: "Shreya Banerjee", email: "shreya.banerjee@example.com", createdAt: new Date("2024-03-22") },
+  { id: "CUST-1023", name: "Deepak Mishra", email: "deepak.mishra@example.com", createdAt: new Date("2024-04-01") },
+  { id: "CUST-1024", name: "Kavya Jain", email: "kavya.jain@example.com", createdAt: new Date("2024-04-12") },
+  { id: "CUST-1025", name: "Saurabh Kulkarni", email: "saurabh.kulkarni@example.com", createdAt: new Date("2024-04-25") },
+];

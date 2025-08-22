@@ -9,7 +9,7 @@ export default function MediaPage(): React.JSX.Element {
   return (
     <Stack spacing={3}>
       <div>
-        <Typography variant="h4">Media</Typography>
+        <Typography variant="h4"></Typography>
       </div>
       <MediaUploadCard />
     </Stack>

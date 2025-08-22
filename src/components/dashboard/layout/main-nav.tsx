@@ -5,8 +5,11 @@ import Avatar from '@mui/material/Avatar';
 import Badge from '@mui/material/Badge';
 import Box from '@mui/material/Box';
 import IconButton from '@mui/material/IconButton';
+import InputBase from '@mui/material/InputBase';
+import Paper from '@mui/material/Paper';
 import Stack from '@mui/material/Stack';
 import Tooltip from '@mui/material/Tooltip';
+import Typography from '@mui/material/Typography';
 import { BellIcon } from '@phosphor-icons/react/dist/ssr/Bell';
 import { ListIcon } from '@phosphor-icons/react/dist/ssr/List';
 import { MagnifyingGlassIcon } from '@phosphor-icons/react/dist/ssr/MagnifyingGlass';
@@ -37,8 +40,15 @@ export function MainNav(): React.JSX.Element {
         <Stack
           direction="row"
           spacing={2}
-          sx={{ alignItems: 'center', justifyContent: 'space-between', minHeight: '64px', px: 2 }}
+          sx={{
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            minHeight: '64px',
+            px: 2,
+            position: 'relative',
+          }}
         >
+          {/* Left-aligned icons and text */}
           <Stack sx={{ alignItems: 'center' }} direction="row" spacing={2}>
             <IconButton
               onClick={(): void => {
@@ -48,12 +58,49 @@ export function MainNav(): React.JSX.Element {
             >
               <ListIcon />
             </IconButton>
-            <Tooltip title="Search">
-              <IconButton>
+            <Typography
+              variant="subtitle1"
+              sx={{ display: { xs: 'none', sm: 'block' }, color: 'darkblue' }}
+            >
+              Hello User
+            </Typography>
+          </Stack>
+
+          {/* Centered search bar */}
+          <Box
+            sx={{
+              position: 'absolute',
+              left: '50%',
+              top: '50%',
+              transform: 'translate(-50%, -50%)',
+            }}
+          >
+            <Paper
+              component="form"
+              onSubmit={(event) => {
+                event.preventDefault();
+                // Add your search logic here
+              }}
+              sx={{
+                p: '2px 4px',
+                display: 'flex',
+                alignItems: 'center',
+                width: { xs: 200, sm: 300, md: 400 }, // Responsive width
+                borderRadius: 'var(--mui-shape-borderRadius)',
+              }}
+            >
+              <InputBase
+                sx={{ ml: 2, flex: 1 }}
+                placeholder="Search..."
+                inputProps={{ 'aria-label': 'search' }}
+              />
+              <IconButton type="submit" sx={{ p: '10px' }} aria-label="search">
                 <MagnifyingGlassIcon />
               </IconButton>
-            </Tooltip>
-          </Stack>
+            </Paper>
+          </Box>
+
+          {/* Right-aligned icons */}
           <Stack sx={{ alignItems: 'center' }} direction="row" spacing={2}>
             <Tooltip title="Contacts">
               <IconButton>

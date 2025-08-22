@@ -76,12 +76,12 @@ export default function Page(): React.JSX.Element {
         <Stack spacing={1} sx={{ flex: '1 1 auto' }}>
           <Typography variant="h4">Integrations</Typography>
           <Stack sx={{ alignItems: 'center' }} direction="row" spacing={1}>
-            <Button color="inherit" startIcon={<UploadIcon fontSize="var(--icon-fontSize-md)" />}>
+            {/* <Button color="inherit" startIcon={<UploadIcon fontSize="var(--icon-fontSize-md)" />}>
               Import
             </Button>
             <Button color="inherit" startIcon={<DownloadIcon fontSize="var(--icon-fontSize-md)" />}>
               Export
-            </Button>
+            </Button> */}
           </Stack>
         </Stack>
         <div>
@@ -90,7 +90,7 @@ export default function Page(): React.JSX.Element {
           </Button>
         </div>
       </Stack>
-      <CompaniesFilters />
+     
       <Grid container spacing={3}>
         {integrations.map((integration) => (
           <Grid

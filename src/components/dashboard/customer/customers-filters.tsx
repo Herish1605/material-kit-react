@@ -1,3 +1,5 @@
+'use client';
+
 import * as React from 'react';
 import Card from '@mui/material/Card';
 import InputAdornment from '@mui/material/InputAdornment';
@@ -6,7 +8,7 @@ import { MagnifyingGlassIcon } from '@phosphor-icons/react/dist/ssr/MagnifyingGl
 
 export function CustomersFilters(): React.JSX.Element {
   return (
-    <Card sx={{ p: 2 }}>
+    <Card sx={{ p: 2, mb: 3 }}>
       <OutlinedInput
         defaultValue=""
         fullWidth
